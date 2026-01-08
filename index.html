@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar Mastery | Premium Test</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div id="app">
+
+        <!-- Screen 1: Welcome -->
+        <div id="welcome-screen" class="card fade-in">
+            <h1>Grammar Master</h1>
+
+            <div
+                style="display: flex; gap: 10px; justify-content: center; color: var(--text-muted); margin-bottom: 20px;">
+                <span><i data-lucide="list"></i> 20 Questions</span>
+                <span>•</span>
+                <span><i data-lucide="check-square"></i> 3 Choices</span>
+            </div>
+
+            <div style="margin-bottom: 30px; text-align: center;">
+                <label for="language-select"
+                    style="display: block; margin-bottom: 8px; font-weight: 600; color: #4b5563;">Select Explanation
+                    Language:</label>
+                <select id="language-select"
+                    style="padding: 10px; border-radius: 6px; border: 1px solid #d1d5db; width: 200px; font-size: 1rem;">
+                    <option value="en">🇬🇧 English (Default)</option>
+                    <option value="vi">🇻🇳 Vietnamese</option>
+                    <option value="zh">🇨🇳 Chinese</option>
+                    <option value="tr">🇹🇷 Turkish</option>
+                    <option value="pt">🇵🇹 Portuguese</option>
+                    <option value="fr">🇫🇷 French</option>
+                </select>
+            </div>
+
+            <button class="btn btn-primary" onclick="startQuiz()">Start Diagnostic Test</button>
+        </div>
+
+        <!-- Screen 2: Quiz -->
+        <div id="quiz-screen" class="card hidden">
+            <div
+                style="display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 0.9rem; color: var(--text-muted);">
+                <span id="progress-text">Question 1/5</span>
+                <span id="timer">00:00</span>
+            </div>
+
+            <h2 id="question-text">Loading question...</h2>
+
+            <div id="options-container">
+                <!-- Options injected by JS -->
+            </div>
+
+            <button id="next-btn" class="btn btn-primary" style="margin-top: 30px; opacity: 0.5; pointer-events: none;"
+                onclick="nextQuestion()">Next Question</button>
+        </div>
+
+        <!-- Screen 3: Results -->
+        <div id="result-screen" class="card hidden">
+            <h1>Test Complete!</h1>
+            <div class="score-circle">
+                <span id="score-display">0/0</span>
+            </div>
+            <p style="text-align: center; margin-bottom: 30px;" id="feedback-msg">Analyzing your performance...</p>
+
+            <div id="mistakes-container" style="max-height: 400px; overflow-y: auto; padding-right: 5px;">
+                <!-- Mistakes injected here -->
+            </div>
+
+            <button class="btn btn-primary" onclick="location.reload()">Take Test Again</button>
+        </div>
+
+    </div>
+
+    <!-- Load Data and Logic -->
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
